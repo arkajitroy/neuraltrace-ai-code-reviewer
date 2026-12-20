@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { Card, CardContent, CardHeader, CardDescription, CardTitle } from "@/components/ui/card";
+import { Card, CardContent } from "@/components/ui/card";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { getUserProfile, updateUserProfile } from "../server/actions";
 import { Button } from "@/components/ui/button";
@@ -30,10 +30,10 @@ export default function ProfileSettingForm() {
     onSuccess: (result) => {
       if (result?.success) {
         queryClient.invalidateQueries({ queryKey: ["user-profile"] });
-        toast.success("Profile upadted successfully");
+        toast.success("Profile updated successfully");
       }
     },
-    onError: (error) => toast.error("Failed to update profile"),
+    onError: () => toast.error("Failed to update profile"),
   });
 
   const handleSubmit = (evt: React.FormEvent) => {
@@ -52,18 +52,14 @@ export default function ProfileSettingForm() {
   if (isLoading) return <ProfileSettingsSkeleton />;
 
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle className="text-xl">Profile Settings</CardTitle>
-        <CardDescription className="text-sm">Update your profile information</CardDescription>
-      </CardHeader>
-      <CardContent>
-        <form onSubmit={handleSubmit} className="space-y-6">
+    <Card className="shadow-none">
+      <CardContent className="p-6">
+        <form onSubmit={handleSubmit} className="space-y-5">
           <div className="space-y-2">
-            <Label htmlFor="name">Full Name</Label>
+            <Label htmlFor="name">Full name</Label>
             <Input
               id="name"
-              placeholder="Naam"
+              placeholder="Your name"
               value={name}
               onChange={(e) => setName(e.target.value)}
               disabled={updateMutation.isPending}
@@ -73,15 +69,21 @@ export default function ProfileSettingForm() {
             <Label htmlFor="email">Email</Label>
             <Input
               id="email"
-              placeholder="Email address"
+              type="email"
+              placeholder="you@example.com"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               disabled={updateMutation.isPending}
             />
+            <p className="text-xs text-muted-foreground">
+              Used for security alerts and repository analytics summaries.
+            </p>
           </div>
-          <Button type="submit" disabled={updateMutation.isPending}>
-            {updateMutation.isPending ? "Saving..." : "Save changes"}
-          </Button>
+          <div className="flex justify-end pt-1">
+            <Button type="submit" size="sm" disabled={updateMutation.isPending}>
+              {updateMutation.isPending ? "Saving..." : "Save changes"}
+            </Button>
+          </div>
         </form>
       </CardContent>
     </Card>
