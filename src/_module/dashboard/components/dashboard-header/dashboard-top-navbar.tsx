@@ -1,4 +1,9 @@
-import { Menu } from "lucide-react";
+"use client";
+
+import { ChevronRight, Menu } from "lucide-react";
+import { usePathname } from "next/navigation";
+import Link from "next/link";
+import type { Route } from "next";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -6,55 +11,55 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import Link from "next/link";
+import { cn } from "@/lib/utils";
 
-type TopNavProps = React.HTMLAttributes<HTMLElement> & {
+type TopNavProps = {
   links: {
     title: string;
     href: string;
-    isActive: boolean;
+    isActive?: boolean;
     disabled?: boolean;
   }[];
 };
 
-export function DashboardTopNavbar({ className, links, ...props }: TopNavProps) {
+export function DashboardTopNavbar({ links }: TopNavProps) {
+  const pathname = usePathname();
+  const current = links.find((l) => pathname === l.href || pathname.startsWith(`${l.href}/`));
+
   return (
-    <>
+    <div className="flex items-center gap-3">
       <div className="lg:hidden">
         <DropdownMenu modal={false}>
           <DropdownMenuTrigger asChild>
-            <Button size="icon" variant="outline" className="md:size-7">
-              <Menu />
+            <Button size="icon" variant="outline" className="size-8" aria-label="Open navigation menu">
+              <Menu className="size-4" />
             </Button>
           </DropdownMenuTrigger>
-          <DropdownMenuContent side="bottom" align="start">
-            {links.map(({ title, href, isActive, disabled }) => (
-              <DropdownMenuItem key={`${title}-${href}`} asChild>
-                <Link
-                  href={href as any}
-                  className={!isActive ? "text-muted-foreground" : ""}
-                  // disabled={disabled}
-                >
-                  {title}
-                </Link>
-              </DropdownMenuItem>
-            ))}
+          <DropdownMenuContent side="bottom" align="start" className="min-w-44">
+            {links.map(({ title, href, disabled }) => {
+              const active = pathname === href || pathname.startsWith(`${href}/`);
+              return (
+                <DropdownMenuItem key={href} asChild disabled={disabled}>
+                  <Link
+                    href={href as Route}
+                    className={cn(active ? "font-medium text-foreground" : "text-muted-foreground")}
+                  >
+                    {title}
+                  </Link>
+                </DropdownMenuItem>
+              );
+            })}
           </DropdownMenuContent>
         </DropdownMenu>
       </div>
 
-      {/* <nav className={cn("hidden items-center space-x-4 lg:flex lg:space-x-4 xl:space-x-6", className)} {...props}>
-        {links.map(({ title, href, isActive, disabled }) => (
-          <Link
-            key={`${title}-${href}`}
-            href={href}
-            // disabled={disabled}
-            className={`text-sm font-medium transition-colors hover:text-primary ${isActive ? "" : "text-muted-foreground"}`}
-          >
-            {title}
-          </Link>
-        ))}
-      </nav> */}
-    </>
+      <nav aria-label="Breadcrumb" className="hidden items-center gap-1.5 text-sm lg:flex">
+        <Link href="/dashboard" className="text-muted-foreground transition-colors hover:text-foreground">
+          Workspace
+        </Link>
+        <ChevronRight className="size-3.5 text-muted-foreground/60" />
+        <span className="font-medium text-foreground">{current?.title ?? "Overview"}</span>
+      </nav>
+    </div>
   );
 }

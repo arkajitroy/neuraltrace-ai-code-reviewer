@@ -6,27 +6,27 @@ export const DEFAULT_MONTH_LIST = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Ju
 
 export const TOP_NAVBAR_OPTIONS = [
   {
-    title: "Overview",
-    href: "dashboard/overview",
+    title: "Dashboard",
+    href: "/dashboard",
     isActive: true,
     disabled: false,
   },
   {
-    title: "Customers",
-    href: "dashboard/customers",
+    title: "Repositories",
+    href: "/repositories",
     isActive: false,
-    disabled: true,
+    disabled: false,
   },
   {
-    title: "Products",
-    href: "dashboard/products",
+    title: "Reviews",
+    href: "/reviews",
     isActive: false,
-    disabled: true,
+    disabled: false,
   },
   {
     title: "Settings",
-    href: "dashboard/settings",
+    href: "/settings",
     isActive: false,
-    disabled: true,
+    disabled: false,
   },
 ];

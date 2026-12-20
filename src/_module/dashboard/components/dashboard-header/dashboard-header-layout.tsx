@@ -11,41 +11,33 @@ type DashboardHeaderLayoutProps = PropsWithChildren &
     ref?: React.Ref<HTMLElement>;
   };
 
-export function DashboardHeaderLayout({ fixed, children, className, ...props }: DashboardHeaderLayoutProps) {
-  const [offset, setOffset] = useState(0);
+export function DashboardHeaderLayout({ fixed = true, children, className, ...props }: DashboardHeaderLayoutProps) {
+  const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
+    if (!fixed) return;
     const onScroll = () => {
-      setOffset(document.body.scrollTop || document.documentElement.scrollTop);
+      setScrolled((document.body.scrollTop || document.documentElement.scrollTop) > 4);
     };
 
-    // Add scroll listener to the body
+    onScroll();
     document.addEventListener("scroll", onScroll, { passive: true });
-
-    // Clean up the event listener on unmount
     return () => document.removeEventListener("scroll", onScroll);
-  }, []);
+  }, [fixed]);
 
   return (
     <header
       className={cn(
-        "z-50 h-16",
-        fixed && "header-fixed peer/header sticky top-0 w-[inherit]",
-        offset > 10 && fixed ? "shadow" : "shadow-none",
+        "z-40 flex h-14 shrink-0 items-center border-b bg-background/95 backdrop-blur-sm transition-colors",
+        fixed && "sticky top-0",
+        scrolled ? "border-border" : "border-border/60",
         className,
       )}
       {...props}
     >
-      <div
-        className={cn(
-          "relative flex h-full items-center gap-3 p-4 sm:gap-4",
-          offset > 10 &&
-            fixed &&
-            "after:absolute after:inset-0 after:-z-10 after:bg-background/20 after:backdrop-blur-lg",
-        )}
-      >
-        <SidebarTrigger variant="outline" className="max-md:scale-125" />
-        <Separator orientation="vertical" className="h-6" />
+      <div className="flex w-full items-center gap-3 px-4 md:px-6">
+        <SidebarTrigger variant="ghost" size="icon" className="size-8 shrink-0" />
+        <Separator orientation="vertical" className="h-5" />
         {children}
       </div>
     </header>

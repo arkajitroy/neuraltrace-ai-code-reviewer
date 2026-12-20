@@ -2,27 +2,22 @@ import {
   BrainCircuit,
   Settings,
   LayoutDashboard,
-  GitPullRequest,
-  Bot,
   Box,
-  LifeBuoy,
   FileCode2,
-  Users,
-  Terminal,
 } from "lucide-react";
 import { SidebarData } from "../types";
 
 export const sidebarData: SidebarData = {
   user: {
-    name: "Arkajit Roy",
-    email: "admin@neuraltrace.ai",
-    avatar: "/avatar.jpg",
+    name: "Account",
+    email: "",
+    avatar: "",
   },
   teams: [
     {
-      name: "Neuraltrace",
+      name: "NeuralTrace",
       logo: BrainCircuit,
-      plan: "Enterprise",
+      plan: "Workspace",
     },
     {
       name: "Personal",
@@ -45,35 +40,9 @@ export const sidebarData: SidebarData = {
           icon: Box,
         },
         {
-          title: "Pull Requests",
-          href: "/pull-requests",
-          badge: "12",
-          icon: GitPullRequest,
-        },
-        {
           title: "Code Reviews",
           href: "/reviews",
           icon: FileCode2,
-        },
-        {
-          title: "AI Analysis",
-          href: "/analysis",
-          icon: Bot,
-        },
-      ],
-    },
-    {
-      title: "Organization",
-      items: [
-        {
-          title: "Members",
-          href: "/members",
-          icon: Users,
-        },
-        {
-          title: "Audit Logs",
-          href: "/audit-logs",
-          icon: Terminal,
         },
       ],
     },
@@ -84,11 +53,6 @@ export const sidebarData: SidebarData = {
           title: "Settings",
           href: "/settings",
           icon: Settings,
-        },
-        {
-          title: "Support",
-          href: "/support",
-          icon: LifeBuoy,
         },
       ],
     },

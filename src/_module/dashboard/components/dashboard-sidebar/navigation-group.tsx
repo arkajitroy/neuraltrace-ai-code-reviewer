@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import type { Route } from "next";
 import { usePathname } from "next/navigation";
 import { type ReactNode } from "react";
 import { ChevronRight } from "lucide-react";
@@ -61,7 +62,11 @@ export function NavGroup({ title, items }: NavGroupProps) {
 }
 
 function NavBadge({ children }: { children: ReactNode }) {
-  return <span className="ml-auto text-xs">{children}</span>;
+  return (
+    <span className="ml-auto rounded-full bg-sidebar-accent px-1.5 py-0.5 text-[11px] font-medium tabular-nums text-sidebar-accent-foreground">
+      {children}
+    </span>
+  );
 }
 
 function SidebarMenuLink({ item, pathname }: { item: NavLink; pathname: string }) {
@@ -70,7 +75,7 @@ function SidebarMenuLink({ item, pathname }: { item: NavLink; pathname: string }
   return (
     <SidebarMenuItem>
       <SidebarMenuButton asChild isActive={isActive(pathname, item.href)} tooltip={item.title}>
-        <Link href={item.href as any} onClick={() => setOpenMobile(false)}>
+        <Link href={item.href as Route} onClick={() => setOpenMobile(false)}>
           {item.icon && <item.icon />}
           <span>{item.title}</span>
           {item.badge && <NavBadge>{item.badge}</NavBadge>}
@@ -82,11 +87,10 @@ function SidebarMenuLink({ item, pathname }: { item: NavLink; pathname: string }
 
 function SidebarMenuCollapsible({ item, pathname }: { item: NavCollapsible; pathname: string }) {
   const { setOpenMobile } = useSidebar();
-
-  const isOpen = isParentActive(pathname, item);
+  const defaultOpen = isParentActive(pathname, item);
 
   return (
-    <Collapsible asChild open={isOpen} className="group/collapsible">
+    <Collapsible asChild defaultOpen={defaultOpen} className="group/collapsible">
       <SidebarMenuItem>
         <CollapsibleTrigger asChild>
           <SidebarMenuButton tooltip={item.title}>
@@ -102,7 +106,7 @@ function SidebarMenuCollapsible({ item, pathname }: { item: NavCollapsible; path
             {item.items.map((subItem) => (
               <SidebarMenuSubItem key={subItem.title}>
                 <SidebarMenuSubButton asChild isActive={isActive(pathname, subItem.href)}>
-                  <Link href={subItem.href as any} onClick={() => setOpenMobile(false)}>
+                  <Link href={subItem.href as Route} onClick={() => setOpenMobile(false)}>
                     {subItem.icon && <subItem.icon />}
                     <span>{subItem.title}</span>
                     {subItem.badge && <NavBadge>{subItem.badge}</NavBadge>}
@@ -139,10 +143,10 @@ function SidebarMenuCollapsedDropdown({ item, pathname }: { item: NavCollapsible
 
           {item.items.map((sub) => (
             <DropdownMenuItem key={sub.title} asChild>
-              <Link href={sub.href as any} className={isActive(pathname, sub.href) ? "bg-secondary" : ""}>
+              <Link href={sub.href as Route} className={isActive(pathname, sub.href) ? "bg-secondary" : ""}>
                 {sub.icon && <sub.icon />}
                 <span className="max-w-52">{sub.title}</span>
-                {sub.badge && <span className="ml-auto text-xs">{sub.badge}</span>}
+                {sub.badge && <span className="ml-auto text-xs tabular-nums">{sub.badge}</span>}
               </Link>
             </DropdownMenuItem>
           ))}
